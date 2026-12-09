@@ -3699,11 +3699,12 @@
       "kind": "item",
       "type": "open",
       "number": 2,
-      "text": "El demo kit consta de los siguientes elementos: Mascarilla de oxígeno, Chaleco salvavidas, Cinturón de seguridad para demostración, Instructivo de seguridad. [sin respuesta marcada — parece ser lista completa de componentes, no opción única]",
+      "text": "El demo kit consta de los siguientes elementos: Mascarilla de oxígeno, Chaleco salvavidas, Cinturón de seguridad para demostración, Instructivo de seguridad.",
       "options": [],
       "colA": [],
       "colB": [],
-      "modelAnswer": ""
+      "modelAnswer": "Verdadero. El demo kit consta de: mascarilla de oxígeno, chaleco salvavidas, cinturón de seguridad para demostración e instructivo de seguridad.",
+      "answerExplain": "Según el manual (04.16.00 Demo kit), es el equipo que se usa con propósitos ilustrativos durante la demostración de seguridad antes del despegue y consta de esos cuatro elementos, marcados con la leyenda “Demo Only”. Si falta alguno, se reporta al Jefe de Cabina para que solicite la reposición a Mantenimiento."
      },
      {
       "kind": "item",
@@ -4049,11 +4050,12 @@
       "kind": "item",
       "type": "open",
       "number": 37,
-      "text": "Marque todos los artículos del Survival Kit para mantenimiento y señalización. Respuesta correcta (según el docx, marcados en negrita): Toldo, Inflador manual, Parches, Bengalas, Heliógrafo, Navaja, Esponja deshidratada, Silbato, Tinte para el agua, Lámpara de mano. (Nota: comparando con la tabla de componentes del material de estudio, \"Toldo\" en realidad es de SUPERVIVENCIA y no de mantenimiento/señalización — la pregunta 37 mezcla las tres categorías a propósito, hay que tener clarísima la tabla completa: Mantenimiento = bomba de mano, navaja, esponja deshidratada, parches/grapas, balde plástico. Supervivencia = toldo, botiquín, libro, agua, tabletas purificadoras. Señalización = silbato, heliógrafo, lámpara de mano, tinte para el agua, flares/bengalas.)",
+      "text": "Marque todos los artículos del Survival Kit para mantenimiento y señalización.",
       "options": [],
       "colA": [],
       "colB": [],
-      "modelAnswer": ""
+      "modelAnswer": "Mantenimiento: bomba de mano con adaptador (inflador manual), navaja, esponja deshidratada, parches o grapas y balde plástico. Señalización: silbato, heliógrafo, lámpara de mano, tinte para el agua y flares (bengalas).",
+      "answerExplain": "Según la tabla del Survival Kit del manual (04.35.19), el equipo se divide en tres grupos: Mantenimiento (bomba de mano, navaja, esponja deshidratada, parches o grapas, balde plástico), Supervivencia (toldo, botiquín, libro de supervivencia, agua, tabletas purificadoras) y Señalización (silbato, heliógrafo, lámpara de mano, tinte para el agua, flares). La clave del examen marcaba también el Toldo, pero en el manual el toldo está en Supervivencia, aunque su uso dice que también sirve como señal de salvamento: la pregunta mezcla los grupos, por eso hay que tener clara la tabla completa."
      }
     ]
    },
@@ -12535,7 +12537,8 @@
       "options": [],
       "colA": [],
       "colB": [],
-      "modelAnswer": ""
+      "modelAnswer": "Los deportados (DEPA con custodia, DEPU sin custodia) se manejan así: el personal de tierra informa a pilotos y tripulantes; las autoridades notifican a la aerolínea al menos 48 horas antes del vuelo; la aerolínea define cuántos transporta según el nivel de peligrosidad; se les asignan asientos en las últimas filas; no se les sirven bebidas alcohólicas; y no se transportan junto a prisioneros.",
+      "answerExplain": "Así lo indica el Hand Out AVSEC de Seguridad Operacional. El manual de aceptación de pasajeros (02.17.09) agrega que abordan de primero, que un agente gubernamental entrega su documentación al Jefe de Cabina, que una vez cerradas las puertas quedan bajo responsabilidad de la Tripulación de Cabina (puertas posteriores cerradas, sin objetos punzocortantes cerca y reportar cualquier anomalía a la Cabina de Vuelo) y que no deben considerarse delincuentes."
      }
     ]
    },
@@ -16144,6 +16147,7 @@
       body = item.modelAnswer
         ? '<div class="answer-note"><b>Respuesta de referencia:</b> '+esc(item.modelAnswer)+'</div>'
         : '<div class="answer-note">Sin respuesta de referencia registrada.</div>';
+      note = whyHTML(item.answerExplain);
     } else {
       body = '<ul class="opts'+(item.type==='vf'?' vf':'')+'">' + item.options.map(function(o){
         var isCorrect = isCorrectOpt(item, o);
