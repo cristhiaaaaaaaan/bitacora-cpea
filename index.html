@@ -521,7 +521,8 @@
       "colA": [],
       "colB": [],
       "variantText": "Si necesita activar manualmente las luces de emergencia, usted puede hacerlo desde:",
-      "answer": null
+      "answer": "FAP.",
+      "answerExplain": "Según el manual, si las luces de emergencia no se encienden automáticamente para una evacuación, se presiona el botón Emergency Light ubicado en el FAP (Flight Attendant Panel). Por eso, entre las responsabilidades del Jefe de Cabina, el control de las luces de emergencia aparece en el FAP."
      },
      {
       "kind": "item",
@@ -15588,6 +15589,10 @@
     return {tag:String(idx+1), label:text};
   }
   function norm(s){ return String(s).trim().toLowerCase().replace(/\.+$/,''); }
+  // una pregunta puede tener una respuesta (texto) o varias correctas (lista)
+  function answersOf(it){ return Array.isArray(it.answer) ? it.answer : (it.answer ? [it.answer] : []); }
+  function isCorrectOpt(it, o){ return answersOf(it).some(function(a){ return norm(a) === norm(o); }); }
+  function answerText(it){ return answersOf(it).join(' o '); }
 
   function whyHTML(explain){
     if(!explain) return '';
@@ -15819,7 +15824,7 @@
       var cls = 'opt';
       var picked = graded ? graded.picked === o : false;
       if(graded){
-        if(o === graded.correct) cls += ' was-correct';
+        if(isCorrectOpt(snap.original, o)) cls += ' was-correct';
         else if(picked) cls += ' was-wrong-pick';
       }
       return '<li class="'+cls+'"><label>' +
@@ -15876,7 +15881,7 @@
   function gradeSnapshot(snap){
     if(snap.type === 'mc' || snap.type === 'vf'){
       var ans = readAnswerFor(snap);
-      var ok = ans.picked !== null && norm(ans.picked) === norm(ans.correct);
+      var ok = ans.picked !== null && isCorrectOpt(snap.original, ans.picked);
       return { ok:ok, picked:ans.picked, correct:ans.correct };
     }
     if(snap.type === 'match'){
@@ -15900,7 +15905,7 @@
       cls += graded.ok ? ' graded-correct' : ' graded-wrong';
       mark = '<span class="result-mark '+(graded.ok?'ok':'no')+'">'+(graded.ok?'Correcta':'Incorrecta')+'</span>';
       if(!graded.ok && snap.type !== 'match'){
-        note = '<div class="answer-note">Respuesta correcta: <b>'+esc(graded.correct)+'</b></div>';
+        note = '<div class="answer-note">Respuesta correcta: <b>'+esc(answerText(snap.original))+'</b></div>';
       } else if(!graded.ok && snap.type === 'match'){
         note = '<div class="answer-note">Revisa en rojo cuáles parejas no coinciden.</div>';
       }
@@ -16115,7 +16120,7 @@
         : '<div class="answer-note">Sin respuesta de referencia registrada.</div>';
     } else {
       body = '<ul class="opts'+(item.type==='vf'?' vf':'')+'">' + item.options.map(function(o){
-        var isCorrect = item.answer && norm(o) === norm(item.answer);
+        var isCorrect = isCorrectOpt(item, o);
         var box = isCorrect
           ? '<span class="s-box"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.8 5.2l2.1 2 4.3-4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
           : '<span class="s-box"></span>';
